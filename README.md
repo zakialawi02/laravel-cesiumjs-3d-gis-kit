@@ -40,7 +40,7 @@ It is the open-source core extracted from a larger production WebGIS: the upload
 Requirements: PHP 8.3+, Composer, Node.js 20+, PostgreSQL with PostGIS, Docker with Compose v2.
 
 ```bash
-git clone <your-fork-url> laravel-cesiumjs-3d-gis-kit
+git clone https://github.com/zakialawi02/laravel-cesiumjs-3d-gis-kit
 cd laravel-cesiumjs-3d-gis-kit
 cp .env.example .env            # set DB_DATABASE / DB_USERNAME / DB_PASSWORD
 composer run setup              # install, key, migrate, seed, build
