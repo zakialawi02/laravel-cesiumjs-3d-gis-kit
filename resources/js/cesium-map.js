@@ -248,6 +248,7 @@ class CesiumMapController {
         this.viewer.terrainShadows = storedShadows
             ? Cesium.ShadowMode.ENABLED
             : Cesium.ShadowMode.DISABLED;
+        this._syncGlobeShadowsToggle();
         this.viewer.scene.globe.enableLighting = true;
         this.viewer.scene.globe.showAtmosphere = false;
         this.viewer.scene.globe.depthTestAgainstTerrain = storedDepthTest;
@@ -997,6 +998,28 @@ class CesiumMapController {
             this._disablePivotMode();
             this._startGeolocation();
         }
+    }
+
+    /**
+     * Toggle terrain and model shadows. The choice is remembered in localStorage.
+     */
+    toggleGlobeShadows() {
+        const isEnabled = !this.viewer.shadows;
+
+        this.viewer.shadows = isEnabled;
+        this.viewer.terrainShadows = isEnabled
+            ? Cesium.ShadowMode.ENABLED
+            : Cesium.ShadowMode.DISABLED;
+        localStorage.setItem("map_settings_shadows", String(isEnabled));
+        this._syncGlobeShadowsToggle();
+
+        this.viewer.scene.requestRender();
+    }
+
+    _syncGlobeShadowsToggle() {
+        document
+            .getElementById("globeShadowsToggle")
+            ?.setAttribute("aria-pressed", String(this.viewer.shadows));
     }
 
     /**
@@ -4898,6 +4921,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     addManagedListener(document.getElementById("geolocationBtn"), "click", () => {
         mapController.toggleGeolocation();
+    });
+    addManagedListener(document.getElementById("globeShadowsToggle"), "click", () => {
+        mapController.toggleGlobeShadows();
     });
     addManagedListener(document.getElementById("depthTestToggle"), "click", () => {
         mapController.toggleDepthTestAgainstTerrain();
